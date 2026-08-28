@@ -605,6 +605,10 @@ function formatGuestCount(n) {
   return new Intl.NumberFormat('he-IL').format(n);
 }
 
+function pluralizeUnit(n, unit) {
+  return n === 1 ? unit : unit + 'ים';
+}
+
 function toggleCount(cb) {
   const el = document.getElementById('count-' + cb.dataset.key);
   el.classList.toggle('visible', cb.checked);
@@ -703,8 +707,8 @@ function calculate() {
     `${audienceLabel(audience)} · ${timeLabel(time)} · ${menuLabel(menu)}<br>` +
     `<strong>הכמויות כוללות ~15% עודף בטחון</strong>`;
 
-  const catEl = document.getElementById('res-categories');
-  catEl.innerHTML = '';
+  const categoriesEl = document.getElementById('res-categories');
+  categoriesEl.innerHTML = '';
   categories.forEach(cat => {
     const block = document.createElement('div');
     block.className = 'category-block';
@@ -712,7 +716,7 @@ function calculate() {
       cat.items.map(it =>
         `<div class="item-row"><span class="item-name">${it.name}</span><span class="item-qty">${it.qty}</span></div>`
       ).join('');
-    catEl.appendChild(block);
+    categoriesEl.appendChild(block);
   });
 
   // sensitivities
